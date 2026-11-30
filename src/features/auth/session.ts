@@ -56,7 +56,7 @@ export const getSessionState = cache(async (): Promise<SessionState> => {
     console.error("[session] failed to resolve session", error);
     return { status: "anonymous" };
   }
-}
+});
 
 /**
  * The states a signed-in visitor can be in. `requireSession()` returns this, so
