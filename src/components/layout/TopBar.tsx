@@ -1,6 +1,6 @@
 "use client";
 
-import { Search, SquarePen } from "lucide-react";
+import { Search, ShieldCheck, SquarePen } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { BrandMark, PeakMark } from "@/components/brand/BrandMark";
 import { Avatar } from "@/components/ui/Avatar";
@@ -129,6 +129,29 @@ export function TopBar({
           >
             <SquarePen className="size-5" aria-hidden="true" />
           </Link>
+
+          {member.isAdmin && (
+            <>
+              <Link
+                href="/admin"
+                className={cn(
+                  buttonClasses({ size: "sm" }),
+                  "hidden md:inline-flex",
+                )}
+              >
+                <ShieldCheck className="size-4" aria-hidden="true" />
+                <span className="hidden xl:inline">{tNav("admin")}</span>
+              </Link>
+              <Link
+                href="/admin"
+                aria-label={tNav("admin")}
+                title={tNav("admin")}
+                className={cn(iconButtonClasses(), "md:hidden")}
+              >
+                <ShieldCheck className="size-5" aria-hidden="true" />
+              </Link>
+            </>
+          )}
 
           <LocaleSwitcher />
 

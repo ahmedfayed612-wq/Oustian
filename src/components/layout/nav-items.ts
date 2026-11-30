@@ -3,6 +3,7 @@ import {
   Home,
   MessageCircle,
   Settings,
+  ShieldCheck,
   SquarePen,
   UserRound,
   UsersRound,
@@ -61,6 +62,13 @@ export const shortcutNavItems: readonly NavItem[] = [
   { href: "/create", labelKey: "create", Icon: SquarePen },
   { href: "/settings", labelKey: "settings", Icon: Settings },
 ];
+
+/** Admin-only destination. Shown in the chrome only when `member.isAdmin`. */
+export const adminNavItem: NavItem = {
+  href: "/admin",
+  labelKey: "admin",
+  Icon: ShieldCheck,
+};
 
 export function isNavItemActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";

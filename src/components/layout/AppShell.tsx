@@ -65,7 +65,7 @@ export async function AppShell({
         </Suspense>
       </div>
 
-      <BottomNav />
+      <BottomNav isAdmin={member.isAdmin} />
     </div>
   );
 }
